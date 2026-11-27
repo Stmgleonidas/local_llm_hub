@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCAL_LLM_HUB // TERMINAL</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">LOCAL_LLM_HUB</div>
+
+      <div class="section">
+        <label for="slot-select">ACTIVE_SLOT</label>
+        <select id="slot-select">
+          <option value="test1">test1</option>
+          <option value="test2">test2</option>
+        </select>
+      </div>
+
+      <button id="new-chat-btn" type="button">+ NEW_THREAD</button>
+
+      <div class="section">
+        <div class="section-title">THREADS</div>
+        <ul id="conversation-list" class="conversation-list"></ul>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <span id="active-slot-badge" class="badge">SLOT // test1</span>
+        <span id="status-text" class="status">IDLE</span>
+      </header>
+
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="chat-form" class="chat-form">
+        <textarea
+          id="prompt-input"
+          rows="3"
+          placeholder="ENTER_PROMPT..."
+          required
+        ></textarea>
+        <button id="send-btn" type="submit">EXEC</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

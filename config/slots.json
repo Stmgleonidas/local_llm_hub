@@ -1,0 +1,20 @@
+{
+  "test1": {
+    "label": "Test Slot 1",
+    "model": "test-model-1",
+    "prompt_file": "config/prompts/test1.txt",
+    "options": {
+      "temperature": 0.7,
+      "num_ctx": 4096
+    }
+  },
+  "test2": {
+    "label": "Test Slot 2",
+    "model": "test-model-2",
+    "prompt_file": "config/prompts/test2.txt",
+    "options": {
+      "temperature": 0.2,
+      "num_ctx": 4096
+    }
+  }
+}
