@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -25,9 +25,6 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 MAX_MESSAGE_CHARS = 16000
 
 app = FastAPI(title="Local LLM Hub")
-
-if FRONTEND_DIR.exists():
-    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 
 
 class ChatRequest(BaseModel):
@@ -62,14 +59,6 @@ def getKeepAliveSetting() -> str | int | None:
 def onStartup() -> None:
     initDb()
     loadSlots()
-
-
-@app.get("/")
-def serveIndex() -> FileResponse:
-    indexPath = FRONTEND_DIR / "index.html"
-    if not indexPath.exists():
-        raise HTTPException(status_code=404, detail="frontend/index.html not found.")
-    return FileResponse(indexPath)
 
 
 @app.get("/api/slots")
@@ -207,3 +196,7 @@ def apiChat(req: ChatRequest) -> Any:
             "content": replyText,
         },
     }
+
+
+if FRONTEND_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
